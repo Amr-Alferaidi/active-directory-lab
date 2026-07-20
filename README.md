@@ -4,310 +4,460 @@
 
 This project simulates a real-world company environment using **Windows Server 2022**, **Active Directory Domain Services (AD DS)**, and **VMware Workstation**.
 
-The lab demonstrates how to deploy and manage a Windows Domain, organize departments, manage users and computers, apply Group Policies, configure shared folders, and perform common IT Support tasks.
+The lab demonstrates how a Windows domain is deployed and managed in a small business environment, including centralized user management, Group Policy, file sharing, security groups, and common IT Support administrative tasks.
 
 ---
 
 ## Project Objectives
 
-- Deploy an Active Directory Domain
-- Configure DNS for domain services
-- Organize departments using Organizational Units (OUs)
-- Create and manage users and security groups
+- Deploy a Windows Active Directory domain
+- Configure DNS for Active Directory
+- Design an Organizational Unit (OU) structure
+- Manage users and security groups
 - Join Windows 11 client computers to the domain
-- Apply Group Policy Objects (GPO)
-- Configure shared folders with NTFS and Share Permissions
-- Simulate common Help Desk administrative tasks
-- Practice troubleshooting within a Windows Domain environment
+- Apply Group Policy Objects (GPOs)
+- Configure shared folders with secure permissions
+- Simulate common Help Desk scenarios
+- Practice troubleshooting within a Windows domain environment
 
 ---
 
-# Lab Environment
+## Lab Environment
 
 | Component | Details |
-|-----------|---------|
+|---|---|
 | Hypervisor | VMware Workstation |
 | Server OS | Windows Server 2022 |
 | Client OS | Windows 11 Pro |
-| Domain | COMPANYLAB.local |
-| Clients | 3 Windows 11 Computers |
+| Domain | `COMPANYLAB.local` |
+| Domain Controller | `SRV-DC01` |
+| Client Computers | `IT-PC01`, `HR-PC01`, `FIN-PC01` |
 
 ---
 
-# Technologies Used
+## Technologies Used
 
 - VMware Workstation
 - Windows Server 2022
 - Windows 11 Pro
 - Active Directory Domain Services (AD DS)
 - DNS
-- Organizational Units (OU)
+- Organizational Units (OUs)
 - Security Groups
-- Group Policy Management (GPO)
+- Group Policy Management
 - NTFS Permissions
 - Share Permissions
 - SMB File Sharing
 
 ---
 
-# Company Structure
+## Company Structure
 
-```
+```text
 COMPANYLAB
-
 ├── IT
 │   ├── Users
 │   └── Computers
-│
 ├── HR
 │   ├── Users
 │   └── Computers
-│
 ├── Finance
 │   ├── Users
 │   └── Computers
-│
 ├── Groups
 ├── Servers
 └── Disabled Accounts
 ```
 
-This structure simulates how many organizations organize their Active Directory environment by separating departments, users, computers, and administrative resources.
+The Active Directory structure was designed to simulate a real company by separating departments, users, computers, security groups, servers, and disabled accounts.
 
 ---
 
-# User Accounts
+## User Accounts
 
-Example users created during the project:
+The following sample user accounts were created:
 
 - Ahmed IT
 - Sara HR
 - Omar Finance
 
----
-
-# Security Groups
-
-- IT_Admins
-- HR_Users
-- Finance_Users
-
-Each user was assigned to the appropriate security group according to their department.
-
----
-
-# Domain Join
-
-Three Windows 11 client machines were configured to join the Active Directory domain.
-
-Steps included:
-
-- Renaming each computer
-- Configuring DNS to point to the Domain Controller
-- Joining the domain
-- Logging in using Active Directory accounts
-
----
-
-# Group Policy
-
-A Group Policy Object (GPO) was created and linked to the HR Organizational Unit.
-
-Policy applied:
-
-- Disable Control Panel access
-
-The policy was verified to ensure it only affected HR users.
-
----
-
-# Shared Folders
-
-The following shared folders were created:
-
-- HR
-- Finance
-- IT
-
-Folders were shared over the network using SMB.
-
----
-
-# Permissions
-
-Two permission models were implemented:
-
-- NTFS Permissions
-- Share Permissions
-
-Examples:
-
-- HR users can access only the HR folder.
-- Finance users can access only the Finance folder.
-- IT administrators have broader administrative permissions.
-
----
-
-# DNS
-
-DNS was configured on the Domain Controller to support:
-
-- Domain name resolution
-- Active Directory authentication
-- Client domain join
-
-All client machines successfully resolved the domain through the internal DNS server.
-
----
-
-# Testing
-
-The environment was tested to verify:
-
-- Successful domain join
-- Successful Active Directory logon
-- Correct DNS functionality
-- Correct Group Policy application
-- Correct shared folder permissions
-- Restricted access to unauthorized folders
-
----
-
-# Help Desk Scenarios
-
-The following common IT Support tasks were performed:
-
-### Password Reset
-
-- Reset user password
-- Force password change at next logon
-
-### Unlock User Account
-
-- Unlock locked accounts
-- Restore user access
-
-### Permission Verification
-
-- Verify department folder access
-- Confirm access restrictions for unauthorized users
-
----
-
-# Troubleshooting
-
-Challenges encountered during the project included:
-
-- Rebuilding virtual machines after VMware encryption issues
-- Understanding the domain join process
-- Configuring NTFS and Share Permissions correctly
-- Understanding the difference between Network Discovery and SMB Shared Folders
-
-All issues were resolved through testing, troubleshooting, and configuration verification.
-
----
-
-# Skills Gained
-
-- Windows Server Administration
-- Active Directory
-- Domain Controller Deployment
-- DNS Configuration
-- Organizational Units
-- User and Group Management
-- Group Policy Management
-- NTFS Permissions
-- Share Permissions
-- Windows Domain Administration
-- Help Desk Operations
-- Troubleshooting Windows Server Environments
-
----
-
-# Project Screenshots
-
-## VMware Lab
-
-> *(Insert Screenshot)*
-
----
-
-## Active Directory Users and Computers
-
-> *(Insert Screenshot)*
-
----
-
-## Organizational Units
-
-> *(Insert Screenshot)*
-
----
-
-## DNS Manager
-
-> *(Insert Screenshot)*
-
----
-
-## Group Policy Management
-
-> *(Insert Screenshot)*
-
----
-
-## Shared Folders
-
-> *(Insert Screenshot)*
+Each user was placed in the appropriate department OU and assigned to the correct security group.
 
 ---
 
 ## Security Groups
 
-> *(Insert Screenshot)*
+The following security groups were created:
+
+- `IT_Admins`
+- `HR_Users`
+- `Finance_Users`
+
+Security groups were used to simplify permission management and control access to department resources.
 
 ---
 
-## Windows 11 Domain Join
+## Domain Join
 
-> *(Insert Screenshot)*
+Three Windows 11 client computers were successfully joined to the domain:
+
+- `IT-PC01`
+- `HR-PC01`
+- `FIN-PC01`
+
+The domain join process included:
+
+- Renaming each computer
+- Configuring DNS to point to the Domain Controller
+- Joining the `COMPANYLAB.local` domain
+- Logging in using Active Directory user accounts
 
 ---
 
-## User Login
+## Group Policy
 
-> *(Insert Screenshot)*
+A Group Policy Object was created and linked to the **HR Organizational Unit**.
+
+### Policy Applied
+
+- Prevent access to Control Panel
+
+The policy was tested and confirmed to affect HR users only.
 
 ---
 
-## Folder Permissions Test
+## Shared Folders
 
-> *(Insert Screenshot)*
+The following department folders were created and shared over the network:
+
+- HR
+- Finance
+- IT
+
+The folders were shared using SMB and protected with NTFS and Share Permissions.
 
 ---
 
-# Future Improvements
+## Permissions
 
-Possible future enhancements include:
+Access control was implemented using:
+
+- NTFS Permissions
+- Share Permissions
+
+### Permission Examples
+
+- HR users can access only the HR folder.
+- Finance users can access only the Finance folder.
+- IT administrators have broader administrative access.
+- Unauthorized users are denied access to folders belonging to other departments.
+
+---
+
+## DNS Configuration
+
+DNS was configured on the Domain Controller to support:
+
+- Active Directory name resolution
+- Domain discovery
+- Client authentication
+- Internal hostname resolution
+- Client domain join
+
+All client computers were configured to use the Domain Controller as their DNS server.
+
+---
+
+## Environment Validation
+
+The environment was tested to verify:
+
+- Successful domain join
+- Successful Active Directory login
+- Correct DNS functionality
+- Correct Group Policy application
+- Correct shared folder permissions
+- Restricted access to unauthorized folders
+- Correct user and computer identification
+
+---
+
+## Project Screenshots
+
+### Part 1 – Infrastructure
+
+#### 1. VMware Lab
+
+This screenshot shows all virtual machines used in the lab:
+
+- `SRV-DC01`
+- `IT-PC01`
+- `HR-PC01`
+- `FIN-PC01`
+
+![VMware Lab](screenshots/infrastructure/01-vmware-lab.png)
+
+#### 2. Server Manager
+
+This screenshot confirms that Active Directory Domain Services and DNS are installed.
+
+![Server Manager](screenshots/infrastructure/02-server-manager.png)
+
+#### 3. Organizational Unit Structure
+
+This screenshot shows the complete Active Directory OU structure.
+
+![OU Structure](screenshots/infrastructure/03-ou-structure.png)
+
+#### 4. Active Directory Users
+
+This screenshot shows the user accounts created for the company departments.
+
+![Active Directory Users](screenshots/infrastructure/04-users.png)
+
+#### 5. Security Groups
+
+This screenshot shows the security groups created for IT, HR, and Finance.
+
+![Security Groups](screenshots/infrastructure/05-groups.png)
+
+#### 6. Group Membership
+
+This screenshot confirms that Sara HR is a member of the `HR_Users` security group.
+
+![Group Membership](screenshots/infrastructure/06-group-membership.png)
+
+#### 7. Group Policy Management
+
+This screenshot shows the Group Policy linked to the HR Organizational Unit.
+
+![Group Policy](screenshots/infrastructure/07-group-policy.png)
+
+#### 8. Shared Folders
+
+This screenshot shows the HR, Finance, and IT department shared folders.
+
+![Shared Folders](screenshots/infrastructure/08-shared-folders.png)
+
+#### 9. NTFS Permissions
+
+This screenshot shows the NTFS permissions assigned to the `HR_Users` group.
+
+![NTFS Permissions](screenshots/infrastructure/09-ntfs-permissions.png)
+
+#### 10. DNS Manager
+
+This screenshot shows the `companylab.local` Forward Lookup Zone.
+
+![DNS Manager](screenshots/infrastructure/10-dns-manager.png)
+
+---
+
+### Part 2 – Client Computers
+
+#### IT-PC01
+
+The IT client was successfully joined to the domain and logged in using the Ahmed IT account.
+
+![IT Client Login](screenshots/clients/01-it-pc-login.png)
+
+#### HR-PC01
+
+The HR client was successfully joined to the domain and logged in using the Sara HR account.
+
+![HR Client Login](screenshots/clients/02-hr-pc-login.png)
+
+#### FIN-PC01
+
+The Finance client was successfully joined to the domain and logged in using the Omar Finance account.
+
+![Finance Client Login](screenshots/clients/03-fin-pc-login.png)
+
+#### Command Verification
+
+The following commands were used to verify the environment:
+
+```cmd
+whoami
+hostname
+gpresult /r
+```
+
+These commands confirm:
+
+- The logged-in domain user
+- The client computer name
+- The Group Policies applied to the user and computer
+
+![Command Verification](screenshots/clients/04-command-verification.png)
+
+---
+
+## Help Desk Scenarios
+
+The following scenarios simulate common daily IT Support tasks in a Windows domain environment.
+
+### Ticket 1 – Password Reset
+
+#### Issue
+
+The user forgot the account password and was unable to sign in.
+
+#### Diagnosis
+
+The account status was checked in Active Directory Users and Computers.
+
+#### Resolution
+
+- Reset the user's password.
+- Enabled **User must change password at next logon**.
+
+#### Result
+
+The user successfully logged in using the temporary password and was prompted to create a new password.
+
+#### Evidence
+
+![Password Login Failure](screenshots/helpdesk/ticket-1/01-login-failure.png)
+
+![Password Reset](screenshots/helpdesk/ticket-1/02-password-reset.png)
+
+![Successful Login](screenshots/helpdesk/ticket-1/03-successful-login.png)
+
+---
+
+### Ticket 2 – Account Locked
+
+#### Issue
+
+The user's account became locked after multiple failed sign-in attempts.
+
+#### Diagnosis
+
+The user account properties were checked in Active Directory.
+
+#### Resolution
+
+The account was unlocked using Active Directory Users and Computers.
+
+#### Result
+
+The user successfully logged in again.
+
+#### Evidence
+
+![Account Locked](screenshots/helpdesk/ticket-2/01-account-locked.png)
+
+![Unlock Account](screenshots/helpdesk/ticket-2/02-unlock-account.png)
+
+![Successful Login](screenshots/helpdesk/ticket-2/03-successful-login.png)
+
+---
+
+### Ticket 3 – Shared Folder Access
+
+#### Issue
+
+A user received an **Access Denied** message when attempting to open a department shared folder.
+
+#### Diagnosis
+
+The user's security group membership and folder permissions were reviewed.
+
+#### Resolution
+
+The user was added to the correct department security group.
+
+#### Result
+
+The user successfully accessed the authorized shared folder while access to other department folders remained restricted.
+
+#### Evidence
+
+![Access Denied](screenshots/helpdesk/ticket-3/01-access-denied.png)
+
+![Group Membership Updated](screenshots/helpdesk/ticket-3/02-group-membership-updated.png)
+
+![Folder Access Successful](screenshots/helpdesk/ticket-3/03-folder-access-successful.png)
+
+---
+
+## Troubleshooting
+
+The following challenges were encountered during the project:
+
+### VMware Encryption Issue
+
+Some Windows virtual machines had to be rebuilt after an issue involving VMware encryption.
+
+### Domain Join Issues
+
+The client DNS settings had to be configured correctly before the devices could locate and join the domain.
+
+### NTFS and Share Permissions
+
+Both permission layers had to be reviewed to ensure that users received the correct effective permissions.
+
+### Network Discovery and SMB Shares
+
+The difference between browsing devices through Network Discovery and directly accessing SMB shares was investigated and understood.
+
+### Troubleshooting Approach
+
+The issues were resolved by:
+
+- Checking configuration settings
+- Verifying DNS connectivity
+- Reviewing user group membership
+- Testing permissions using different domain accounts
+- Repeating tests after each configuration change
+- Confirming the final result from the client computers
+
+---
+
+## Skills Gained
+
+- Windows Server Administration
+- Active Directory Administration
+- Domain Controller Deployment
+- DNS Configuration
+- Organizational Unit Design
+- User and Group Management
+- Security Group Management
+- Group Policy Management
+- NTFS Permissions
+- Share Permissions
+- SMB File Sharing
+- Windows Domain Administration
+- Help Desk Operations
+- Account Troubleshooting
+- Access Permission Troubleshooting
+- Client Domain Integration
+
+---
+
+## Future Improvements
+
+Future versions of this lab may include:
 
 - DHCP Server
+- Drive Mapping using Group Policy
 - Folder Redirection
-- Drive Mapping using GPO
 - Login Scripts
-- Software Deployment
+- Software Deployment through Group Policy
 - Print Server
 - Windows Server Backup
 - WSUS
 - Audit Policies
+- Separate File Server
+- Additional Help Desk ticket scenarios
 
 ---
 
-# Conclusion
+## Conclusion
 
-This project provided hands-on experience in deploying and managing a Windows Active Directory environment similar to those used in real organizations.
+This project demonstrates the deployment and administration of a Windows Active Directory environment that simulates a small business infrastructure.
 
-It strengthened my understanding of Windows Server administration, centralized user management, Group Policy, file permissions, DNS, and common IT Support operations.
+Through this lab, I gained practical experience in Windows Server administration, centralized user management, DNS, Group Policy, file sharing, access permissions, domain client management, and common Help Desk operations.
 
-The lab serves as a practical demonstration of foundational System Administration and Help Desk skills in an enterprise Windows environment.
-
----
+The project reflects practical skills relevant to **IT Support**, **Help Desk**, and **Junior System Administrator** roles and forms part of my professional IT portfolio.
