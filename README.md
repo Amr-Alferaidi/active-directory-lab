@@ -191,65 +191,84 @@ The environment was tested to verify:
 This screenshot shows all virtual machines used in the lab:
 
 - `SRV-DC01`
+
+<img width="1366" height="768" alt="Server" src="https://github.com/user-attachments/assets/10f405a6-a317-4b95-9895-7d8449be2eb7" />
+
 - `IT-PC01`
+
+<img width="1366" height="768" alt="IT" src="https://github.com/user-attachments/assets/5a2624c8-cf79-4d0a-8aa9-53788553264d" />
+
 - `HR-PC01`
+
+<img width="1366" height="768" alt="HR" src="https://github.com/user-attachments/assets/0bac03a8-c53e-4c8b-ad98-5c1a690b1fb5" />
+
 - `FIN-PC01`
 
-![VMware Lab](screenshots/infrastructure/01-vmware-lab.png)
+<img width="1366" height="768" alt="FIN" src="https://github.com/user-attachments/assets/84e07a0f-211c-4c75-b941-e634f8e5aaa4" />
 
 #### 2. Server Manager
 
 This screenshot confirms that Active Directory Domain Services and DNS are installed.
 
-![Server Manager](screenshots/infrastructure/02-server-manager.png)
+<img width="1366" height="768" alt="home page" src="https://github.com/user-attachments/assets/0695e01a-f58f-45cb-82f6-9c4628c2f588" />
 
 #### 3. Organizational Unit Structure
 
 This screenshot shows the complete Active Directory OU structure.
 
-![OU Structure](screenshots/infrastructure/03-ou-structure.png)
+<img width="677" height="563" alt="OUs" src="https://github.com/user-attachments/assets/9bf3cffc-67d1-45bc-bf8c-8a6304f12c77" />
 
 #### 4. Active Directory Users
 
 This screenshot shows the user accounts created for the company departments.
 
-![Active Directory Users](screenshots/infrastructure/04-users.png)
+<img width="1366" height="768" alt="IT Users" src="https://github.com/user-attachments/assets/d3f7e332-14a6-47ad-9ed6-971d493510f1" />
+
+<img width="1366" height="768" alt="HR Users" src="https://github.com/user-attachments/assets/7e7ca0de-222d-45c6-acf8-557216d4c904" />
+
+<img width="1366" height="768" alt="FIN Users" src="https://github.com/user-attachments/assets/14944695-635a-44bd-9af5-fca08d9b19f9" />
 
 #### 5. Security Groups
 
 This screenshot shows the security groups created for IT, HR, and Finance.
 
-![Security Groups](screenshots/infrastructure/05-groups.png)
+<img width="673" height="768" alt="Groups" src="https://github.com/user-attachments/assets/ca1b065f-bd92-4fc7-bddf-3eff9e99bb8a" />
 
 #### 6. Group Membership
 
 This screenshot confirms that Sara HR is a member of the `HR_Users` security group.
 
-![Group Membership](screenshots/infrastructure/06-group-membership.png)
+<img width="682" height="666" alt="Mem HR2" src="https://github.com/user-attachments/assets/a229dd7d-cb43-456f-bf33-3a98a5f525eb" />
 
 #### 7. Group Policy Management
 
 This screenshot shows the Group Policy linked to the HR Organizational Unit.
 
-![Group Policy](screenshots/infrastructure/07-group-policy.png)
+<img width="1366" height="768" alt="block control panel HR" src="https://github.com/user-attachments/assets/ee0ba75a-5d63-432c-a1f6-595255891fe6" />
 
 #### 8. Shared Folders
 
 This screenshot shows the HR, Finance, and IT department shared folders.
 
-![Shared Folders](screenshots/infrastructure/08-shared-folders.png)
+<img width="1366" height="768" alt="HR advi" src="https://github.com/user-attachments/assets/9094fd90-eafa-4b98-97d6-0186e89e7f9c" />
+
+<img width="1366" height="768" alt="FIN Advi " src="https://github.com/user-attachments/assets/e5997dfa-2eaf-4b7b-be9b-a60dd2f31b85" />
+
+<img width="1366" height="768" alt="IT Advi" src="https://github.com/user-attachments/assets/53b731aa-b9b1-4a8d-867d-7be353f98b5d" />
+
 
 #### 9. NTFS Permissions
 
-This screenshot shows the NTFS permissions assigned to the `HR_Users` group.
+This screenshot shows the NTFS permissions assigned to the `IT_Users` group.
 
-![NTFS Permissions](screenshots/infrastructure/09-ntfs-permissions.png)
+<img width="1366" height="768" alt="IT Advi" src="https://github.com/user-attachments/assets/f9118655-be3e-4251-abc4-834741426b64" />
 
 #### 10. DNS Manager
 
 This screenshot shows the `companylab.local` Forward Lookup Zone.
 
-![DNS Manager](screenshots/infrastructure/10-dns-manager.png)
+<img width="1366" height="768" alt="DNS" src="https://github.com/user-attachments/assets/3d2bfc72-c7dc-4134-8050-8cbf8cde6c31" />
+
 
 ---
 
